@@ -1,0 +1,32 @@
+{
+  "name": "dataprox",
+  "version": "1.0.0",
+  "description": "A proxy that strips images and videos to save as much data as possible.",
+  "keywords": [],
+  "homepage": "https://github.com/tharakeshrajesh/dataprox#readme",
+  "bugs": {
+    "url": "https://github.com/tharakeshrajesh/dataprox/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tharakeshrajesh/dataprox.git"
+  },
+  "license": "MIT",
+  "author": "Tharakesh Rajesh",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "http": "^0.0.1-security",
+    "http-proxy": "^1.18.1",
+    "http-proxy-middleware": "^3.0.5",
+    "morgan": "^1.10.1",
+    "node-fetch": "^3.3.2",
+    "url": "^0.11.4"
+  }
+}
