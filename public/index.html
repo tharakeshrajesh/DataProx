@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="UTF-8">
-  <title>Dynamic Web Proxy</title>
+  <title>DataProx</title>
+  <link rel="stylesheet" href="/style.css">
   <style>
     body { font-family: sans-serif; text-align: center; margin: 0; padding: 0; }
     input { width: 300px; padding: 5px; }
@@ -10,18 +12,20 @@
   </style>
 </head>
 <body>
-  <h1>Dynamic Proxy</h1>
+  <h1>DataProx</h1>
   <form id="proxyForm">
     <input type="text" id="url" placeholder="Enter URL (e.g., https://example.com)">
-    <button type="submit">Go</button>
+    <input type="text" id="cookies" placeholder="Enter cookies (optional)">
+    <button type="submit" id="submit">Go</button>
   </form>
   <iframe id="viewer"></iframe>
 
   <script>
     document.getElementById('proxyForm').addEventListener('submit', e => {
       e.preventDefault();
+      const cookies = document.getElementById('cookies').value;
       const url = document.getElementById('url').value;
-      document.getElementById('viewer').src = '/proxy?url=' + encodeURIComponent(url);
+      document.getElementById('viewer').src = '/proxy?url=' + encodeURIComponent(url) + (cookies ? '&cookies=' + encodeURIComponent(cookies) : '');
     });
   </script>
 </body>

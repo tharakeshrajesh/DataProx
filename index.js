@@ -78,8 +78,14 @@ app.get('/proxy', async (req, res) => {
     const target = req.query.url;
     if (!target) return res.status(400).send("No no no.");
 
+    const headers = '';
+
+    if (req.query.cookies) {
+        headers['Cookie'] = req.query.cookies;
+    }
+
     try {
-        const r = await fetch(target, { redirect: 'follow'});
+        const r = await fetch(target, {headers : headers}, { redirect: 'follow'});
         let body = await r.text();
         const contentType = r.headers.get('content-type') || '';
 
@@ -92,7 +98,7 @@ app.get('/proxy', async (req, res) => {
     res.send(body);
 
     } catch (err) {
-        return res.status(500).send("idk breh, something went wrong, here it is:\n"+err);
+        return res.status(500).send("idk breh, something went wrong, here it is:<br><br>"+err);
     }
 
 })
